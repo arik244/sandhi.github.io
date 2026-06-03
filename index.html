@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Sandhi Ar Rizki | Personal Branding</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f4fa 0%, #e6edf4 100%);
+            color: #1e293b;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .hero {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .profile-info {
+            flex: 2;
+        }
+
+        .profile-info h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(120deg, #0f2b3d, #1e4a6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.9rem;
+            border-radius: 30px;
+            margin-bottom: 1rem;
+        }
+
+        .contact-details {
+            margin-top: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.9rem;
+            background: #f8fafc;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+        }
+
+        .contact-item i {
+            width: 1.2rem;
+            color: #2c6e9e;
+        }
+
+        .contact-item a {
+            text-decoration: none;
+            color: #1f3a5f;
+            font-weight: 500;
+        }
+
+        .contact-item a:hover {
+            color: #2563eb;
+            text-decoration: underline;
+        }
+
+        .social-links {
+            flex: 1;
+            min-width: 220px;
+            background: #f1f5f9;
+            border-radius: 1.5rem;
+            padding: 1.2rem 1.5rem;
+            text-align: center;
+        }
+
+        .social-links h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .social-icons a {
+            background: white;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 40px;
+            font-size: 1.8rem;
+            color: #1e293b;
+            transition: 0.2s;
+            text-decoration: none;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-4px);
+            background: #0f3b5c;
+            color: white;
+        }
+
+        .section {
+            background: white;
+            border-radius: 1.8rem;
+            padding: 1.8rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        .section h2 {
+            font-size: 1.7rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid #2c6e9e;
+            padding-left: 1rem;
+            color: #0c4a6e;
+        }
+
+        .edu-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .edu-item {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1px solid #e9edf2;
+            padding-bottom: 0.8rem;
+        }
+
+        .edu-left .institution {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .edu-left .major {
+            font-size: 0.85rem;
+            color: #4b5563;
+            margin-top: 0.2rem;
+        }
+
+        .edu-right {
+            background: #eef2ff;
+            padding: 0.2rem 0.9rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #1e40af;
+        }
+
+        .project-card {
+            background: #fefefe;
+            border-radius: 1.2rem;
+            padding: 1.4rem;
+            border: 1px solid #eef2fa;
+            transition: 0.2s;
+        }
+
+        .project-card:hover {
+            border-color: #b9d0f0;
+            box-shadow: 0 10px 20px -8px rgba(0,0,0,0.1);
+        }
+
+        .project-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        .project-badge {
+            display: inline-block;
+            background: #dbeafe;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            margin-bottom: 0.8rem;
+            color: #1e40af;
+        }
+
+        .project-link {
+            margin-top: 0.8rem;
+            display: inline-block;
+            font-size: 0.85rem;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .skills-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .skill-category {
+            flex: 1;
+            background: #f9fafc;
+            padding: 1.2rem;
+            border-radius: 1.2rem;
+        }
+
+        .skill-category h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .skill-tag {
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 0.25rem 0.9rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #cbd5e1;
+            font-size: 0.8rem;
+            color: #475569;
+        }
+
+        @media (max-width: 720px) {
+            .hero { flex-direction: column; text-align: center; }
+            .contact-details { justify-content: center; }
+            .edu-item { flex-direction: column; gap: 0.3rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Header: Identitas + Media Sosial (hanya Instagram & GitHub) -->
+    <div class="hero">
+        <div class="profile-info">
+            <div class="badge"><i class="fas fa-users"></i> Ketua Tim PBL TRPL 201</div>
+            <h1>Sandhi Ar Rizki</h1>
+            <p>Saya Mahasiswa Teknik Informatika Semester 2, Ketua Tim PBL TRPL 201. Berpengalaman memimpin proyek pengembangan aplikasi web keuangan RT/RW. Berkomitmen menciptakan solusi digital yang transparan dan bermanfaat bagi masyarakat.</p>
+            <div class="contact-details">
+                <div class="contact-item"><i class="fas fa-map-marker-alt"></i> <span>Batam, Kepulauan Riau</span></div>
+                <div class="contact-item"><i class="fas fa-envelope"></i> <a href="mailto:s4ndhiar@gmail.com">s4ndhiar@gmail.com</a></div>
+                <div class="contact-item"><i class="fab fa-github"></i> <a href="https://github.com/arik244" target="_blank">github.com/arik244</a></div>
+            </div>
+        </div>
+        <div class="social-links">
+            <h3><i class="fas fa-share-alt"></i> Media Sosial</h3>
+            <div class="social-icons">
+                <a href="https://www.instagram.com/sandhi.ar?igsh=MXBwdnNnNnJqa2ZyMg==" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://github.com/arik244" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+            <p style="font-size:0.7rem; margin-top:0.6rem;">Hubungi saya via Instagram atau GitHub</p>
+        </div>
+    </div>
+
+    <!-- Riwayat Pendidikan (terbaru ke terlama, SMU wajib) -->
+    <div class="section">
+        <h2><i class="fas fa-graduation-cap"></i> Pendidikan</h2>
+        <div class="edu-list">
+            <div class="edu-item">
+                <div class="edu-left">
+                    <div class="institution">Politeknik Negeri Batam</div>
+                    <div class="major">D4 Teknik Informatika (Semester 2) · TRPL</div>
+                </div>
+                <div class="edu-right">2024 – Sekarang</div>
+            </div>
+            <div class="edu-item">
+                <div class="edu-left">
+                    <div class="institution">SMA Excellent Nurul Ikhlas</div>
+                    <div class="major">Jurusan MIPA (Ilmu Pengetahuan Alam)</div>
+                </div>
+                <div class="edu-right">2021 – 2024</div>
+            </div>
+            <div class="edu-item">
+                <div class="edu-left">
+                    <div class="institution">SMP BP At Taubah</div>
+                    <div class="major">-</div>
+                </div>
+                <div class="edu-right">2018 – 2021</div>
+            </div>
+            <div class="edu-item">
+                <div class="edu-left">
+                    <div class="institution">SD Asy Syuraa</div>
+                    <div class="major">-</div>
+                </div>
+                <div class="edu-right">2012 – 2018</div>
+            </div>
+        </div>
+        <p style="font-size:0.8rem; margin-top:1rem; color:#2c6e9e;"><i class="fas fa-check-circle"></i> Pendidikan terakhir: Politeknik Negeri Batam (aktif) dan SMA Excellent Nurul Ikhlas.</p>
+    </div>
+
+    <!-- Proyek Unggulan (HANYA PBL Dompet Warga) -->
+    <div class="section">
+        <h2><i class="fas fa-laptop-code"></i> Proyek Unggulan</h2>
+        
+        <div class="project-card">
+            <div class="project-badge"><i class="fas fa-star"></i> PBL Semester 1 · Ketua Tim</div>
+            <h3>Aplikasi Web Keuangan RT/RW Digital - "Dompet Warga"</h3>
+            <p>Aplikasi WEB Keuangan RT/RW bertujuan mempermudah pencatatan kas, meningkatkan transparansi laporan, serta mendukung efisiensi dan akuntabilitas pengurus. Fungsinya meliputi pencatatan pemasukan-pengeluaran, manajemen data warga dan iuran, laporan transparansi yang bisa diakses warga. Sistem berbasis web dengan peran admin, bendahara, dan warga. Fokus hanya pada administrasi keuangan. Manfaat utamanya adalah transparansi tinggi, pencatatan lebih rapi, dan keterlibatan warga yang lebih tertib.</p>
+            <a href="https://dompet-warga.haloverse.my.id/login.php" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> Lihat Proyek →</a>
+        </div>
+    </div>
+
+    <!-- Skillset (tanpa HTML5/CSS3) -->
+    <div class="section">
+        <h2><i class="fas fa-cogs"></i> Skillset</h2>
+        <div class="skills-wrapper">
+            <div class="skill-category">
+                <h3><i class="fas fa-code"></i> Programming Languages</h3>
+                <div class="skill-items">
+                    <span class="skill-tag">PHP</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">SQL (MySQL)</span>
+                    <span class="skill-tag">Dasar Python</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3><i class="fas fa-tools"></i> Tools & Framework</h3>
+                <div class="skill-items">
+                    <span class="skill-tag">Laravel (dasar)</span>
+                    <span class="skill-tag">Git & GitHub</span>
+                    <span class="skill-tag">XAMPP</span>
+                    <span class="skill-tag">VS Code</span>
+                    <span class="skill-tag">Bootstrap</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3><i class="fas fa-users"></i> Soft Skills</h3>
+                <div class="skill-items">
+                    <span class="skill-tag">Kepemimpinan Tim</span>
+                    <span class="skill-tag">Komunikasi Efektif</span>
+                    <span class="skill-tag">Manajemen Proyek</span>
+                    <span class="skill-tag">Problem Solving</span>
+                    <span class="skill-tag">Koordinasi & Negosiasi</span>
+                </div>
+            </div>
+        </div>
+        <hr style="margin: 1rem 0; border-color:#e2e8f0;">
+        <div><i class="fas fa-certificate"></i> <strong>Sertifikasi/Lainnya:</strong> Peserta aktif pelatihan web development, ketua tim PBL, pengalaman memimpin proyek 4 anggota.</div>
+    </div>
+
+    <!-- Footer (hanya IG & GitHub) -->
+    <footer>
+        <div>
+            <a href="https://github.com/arik244" target="_blank" style="text-decoration:none; color:#2563eb;">GitHub</a> &nbsp;|&nbsp;
+            <a href="https://www.instagram.com/sandhi.ar" target="_blank" style="text-decoration:none; color:#2563eb;">Instagram</a> &nbsp;|&nbsp;
+            <a href="mailto:s4ndhiar@gmail.com" style="text-decoration:none; color:#2563eb;">Email</a>
+        </div>
+        <p style="margin-top: 0.8rem;">© 2026 Sandhi Ar Rizki — Personal Branding | Dibangun dengan <i class="fas fa-heart" style="color:#c2410c;"></i> untuk GitHub Pages</p>
+        <p style="font-size:0.7rem;">📱 Tampilan responsif | Media sosial: Instagram & GitHub</p>
+    </footer>
+</div>
+</body>
+</html>
